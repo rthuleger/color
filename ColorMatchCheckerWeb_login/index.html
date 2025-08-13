@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorMatch Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Pantalla de Login -->
+<div id="login-screen" class="screen">
+    <h1>Iniciar Sesión</h1>
+    <input type="email" id="email" placeholder="Correo electrónico">
+    <input type="password" id="password" placeholder="Contraseña">
+    <input type="text" id="rut" placeholder="RUT (ej: 12.345.678-9)">
+    <button id="login-btn">Ingresar</button>
+</div>
+
+<!-- Pantalla principal (oculta hasta login) -->
+<div id="main-screen" class="screen" style="display:none;">
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ColorMatch Checker - Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+  <div class="app">
+    <header class="topbar">
+      <div class="title">
+        <h1>ColorMatch Checker</h1>
+        <p class="subtitle">Asistente de ajuste de tinta — prototipo</p>
+      </div>
+      <div class="controls">
+        <button id="toggleTheme" aria-label="Cambiar tema">🌙</button>
+        <button id="exportPdf" title="Exportar reporte (guardar como PDF)">📄</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="input-panel card">
+        <h2>Entrada de color (CMYK)</h2>
+        <p class="hint">Ingresa valores 0–100. Usa el botón <em>Preset</em> para ejemplos.</p>
+        <div class="row">
+          <label>Cian <input type="number" id="cian" min="0" max="100" value="40"></label>
+          <label>Magenta <input type="number" id="magenta" min="0" max="100" value="35"></label>
+        </div>
+        <div class="row">
+          <label>Amarillo <input type="number" id="amarillo" min="0" max="100" value="30"></label>
+          <label>Negro <input type="number" id="negro" min="0" max="100" value="10"></label>
+        </div>
+
+        <div class="actions">
+          <button id="calcular" class="primary">Calcular Coincidencia</button>
+          <button id="limpiar" class="ghost">Limpiar</button>
+          <div class="preset">
+            <label>Preset:</label>
+            <select id="presetSelect">
+              <option value="">-- elegir --</option>
+              <option value="standard">Estándar (40,35,30,10)</option>
+              <option value="warm">Cálido (30,45,20,8)</option>
+              <option value="cool">Frío (45,30,35,12)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel card">
+        <h2>Resultados</h2>
+        <div class="meter">
+          <div class="meter-left">
+            <div class="circle" id="matchCircle">--%</div>
+            <div class="status" id="statusText">Esperando cálculo</div>
+          </div>
+          <div class="meter-right">
+            <div class="bars">
+              <div class="bar-row"><span>C</span><div class="bar"><div id="barC"></div></div><span id="valC">0</span></div>
+              <div class="bar-row"><span>M</span><div class="bar"><div id="barM"></div></div><span id="valM">0</span></div>
+              <div class="bar-row"><span>Y</span><div class="bar"><div id="barY"></div></div><span id="valY">0</span></div>
+              <div class="bar-row"><span>K</span><div class="bar"><div id="barK"></div></div><span id="valK">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="suggestions" id="suggestions">
+          <h3>Recomendaciones</h3>
+          <ul id="suggestList">
+            <li class="muted">Ninguna aún — calcula para ver sugerencias</li>
+          </ul>
+        </div>
+
+        <div class="log card small" id="logPanel">
+          <h4>Historial (últimos 5)</h4>
+          <ol id="historyList"><li class="muted">Sin datos</li></ol>
+        </div>
+      </section>
+
+      <section class="about card small">
+        <h3>Panel de ingeniería</h3>
+        <p>ΔE simulado ● Conversión a porcentaje ● Recomendaciones porcentuales por canal.</p>
+        <table class="info-table">
+          <tr><td>Umbral</td><td id="umbral">90%</td></tr>
+          <tr><td>Algoritmo</td><td>Lineal calibrado (demo)</td></tr>
+          <tr><td>Export</td><td>Imprimir / Guardar como PDF</td></tr>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Prototipo - Angelita Leger · Ingeniería Civil Informática</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
